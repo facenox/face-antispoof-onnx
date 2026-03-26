@@ -11,7 +11,7 @@
 
 </div>
 
-A lightweight face anti-spoofing model that distinguishes real faces from spoofing attempts (printed photos, screen displays, etc.). Used in [**SURI**](https://github.com/johnraivenolazo/suri), an AI-powered attendance tracker.
+A lightweight face anti-spoofing model that distinguishes real faces from spoofing attempts (printed photos, screen displays, etc.).
 
 ### Performance Demo
 
