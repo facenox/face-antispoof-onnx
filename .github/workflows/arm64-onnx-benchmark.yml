@@ -64,7 +64,7 @@ jobs:
 
       - name: Compare FP32 and INT8 models
         id: armbench
-        uses: ILoveBuns/armbench-action@6078102c79cef31f87a8f4c8a2154a85943900f6
+        uses: ILoveBuns/armbench-action@24b0637ba3983b06cfc170b725607c91eb75ec3d
         with:
           baseline-model: models/best/98.20/best_model.onnx
           candidate-model: models/best/98.20/best_model_quantized.onnx
