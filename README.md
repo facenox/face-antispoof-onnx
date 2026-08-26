@@ -49,6 +49,18 @@ The trained model is a tiny classifier that predicts two classes: **Real** or **
 
 **[Detailed metrics →](docs/METRICS.md)** | **[Previous results →](docs/PREVIOUS_RESULTS.md)**
 
+### Native Arm64 Benchmark
+
+The optional `Arm64 ONNX benchmark` GitHub Actions workflow compares the FP32
+and INT8 98.20 models on a native Arm64 runner. Run it manually from the Actions
+tab to produce downloadable JSON and Markdown receipts for model size, p50/p95
+latency, and throughput. The default gate requires at least 60% model-size
+reduction; optional speedup thresholds can be set when dispatching the workflow.
+
+The workflow uses deterministic synthetic tensors to measure execution behavior,
+not model quality. Accuracy claims remain based on the evaluation documented in
+[Detailed metrics](docs/METRICS.md).
+
 ---
 
 ## Pre-trained
