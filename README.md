@@ -11,7 +11,7 @@
 
 </div>
 
-A lightweight face anti-spoofing model that distinguishes real faces from spoofing attempts (printed photos, screen displays, etc.), originally developed for [Facenox](https://github.com/facenox/facenox).
+A lightweight face anti-spoofing model that distinguishes real faces from spoofing attempts (printed photos, screen displays, etc.), originally developed for early versions of [Facenox](https://github.com/facenox/facenox).
 
 ### Performance Demo
 
