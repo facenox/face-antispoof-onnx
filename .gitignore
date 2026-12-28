@@ -57,6 +57,26 @@ data/
 output/
 *.tmp
 
+# 本地校准数据与源图备份（公开数据集图像，不入库）
+calibration/
+calibration_originals/
+
+# 本地运行日志（*.log 已在上方忽略，这里覆盖 logs/ 下的 JSON）
+logs/
+
+# 调试/中间结果 JSON 不纳入 git（重跑脚本可再生成）
+outputs/**/*.json
+
+# 派生可视化图
+outputs/vis/
+
+# NPUC / TVM 运行期缓存与调试产物
+.pkl_memoize_py3/
+dump/
+
+# 例外：OVM 原生交付物 compile.log 需归档入库
+!outputs/ovm/**/*.compile.log
+
 # Large files (uncomment if needed)
 # *.pth
 # *.onnx

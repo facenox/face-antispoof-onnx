@@ -1,0 +1,8 @@
+[CONV]
+cw: q,16
+
+[FULLYCONNECTED]
+cw: q,16
+
+[DECONV]
+cw: q,16
