@@ -327,7 +327,51 @@ def run_evaluation(args: argparse.Namespace, session: ort.InferenceSession,
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print_metrics_summary(report, output_path)
+    maybe_save_confusion_matrix(
+        records, Path(args.liveness_onnx), args.threshold, None, [args.eval],
+    )
     return report
+
+
+def maybe_save_confusion_matrix(
+    records: Sequence[Dict[str, Any]],
+    model_path: Path,
+    threshold: float,
+    output_dir: Optional[Path],
+    input_paths: Optional[Sequence[str]],
+) -> Optional[Path]:
+    """记录同时含 live/spoof 标签时自动绘制混淆矩阵图。
+
+    默认保存到可视化目录的父目录（如 outputs\\vis -> outputs\\），避免与
+    大量单张可视化图混在一起；未指定输出目录时保存到 outputs\\。
+    """
+    try:
+        from plot_confusion_matrix import infer_label, plot_confusion_matrix
+    except Exception as error:  # 绘图依赖缺失不应影响推理主流程
+        print(f"[warn] 跳过混淆矩阵绘图: {type(error).__name__}: {error}", file=sys.stderr)
+        return None
+    labels = set()
+    for record in records:
+        try:
+            labels.add(infer_label(record))
+        except (KeyError, ValueError):
+            return None
+    if not {"live", "spoof"} <= labels:
+        return None
+
+    if output_dir is not None:
+        target_dir = output_dir.parent if output_dir.name.lower() == "vis" else output_dir
+    else:
+        target_dir = config.OUTPUTS_DIR
+    tag = Path(input_paths[0]).name if input_paths else "infer"
+    output_path = target_dir / f"confusion_matrix_{tag}.png"
+    report = {"model": str(model_path), "threshold": threshold, "results": list(records)}
+    try:
+        plot_confusion_matrix(report, output_path, threshold)
+    except Exception as error:
+        print(f"[warn] 混淆矩阵图生成失败: {type(error).__name__}: {error}", file=sys.stderr)
+        return None
+    return output_path
 
 
 def print_metrics_summary(report: Dict[str, Any], output_path: Path) -> None:
@@ -434,6 +478,10 @@ def main() -> None:
             "results": all_records,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[json] {json_path}")
+
+    maybe_save_confusion_matrix(
+        all_records, model_path, args.threshold, output_dir, args.image,
+    )
 
 
 if __name__ == "__main__":

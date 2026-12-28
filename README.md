@@ -43,6 +43,7 @@ facenox/
 │   ├── liveness_preprocess.py       # BGR→RGB、1.5 倍反射裁剪、letterbox 128、0~255/0~1
 │   ├── liveness_postprocess.py      # 2 类 logits/diff 后处理
 │   ├── infer_liveness.py            # --image / --liveness-onnx / --output-dir / --eval
+│   ├── plot_confusion_matrix.py     # 由推理结果绘制混淆矩阵 PNG（推理含 live/spoof 时自动调用）
 │   ├── inspect_onnx.py              # 算子、属性、SE/PRelu/BN/Gemm、合规检查
 │   ├── export_and_fix_onnx.py       # FP32 pth → opset9 固定 batch1 → Gemm → /255 折入首层
 │   ├── prepare_calibration.py       # uniface 同一批座舱原图 → 200 张 live 128×128 RGB（YuNet 1.5 倍裁剪）
@@ -53,7 +54,7 @@ facenox/
 ├── calibration/live/                # 200 张 128×128 RGB live 校准图（uniface 同一批座舱原图）
 ├── calibration/spoof/               # 200 张 128×128 RGB spoof 校准图（printouts 67 / cutout 67 / replay 66）
 ├── calibration_originals/live/      # 全量 1318 张 1600×1300 座舱原图（与 uniface/calibration_originals 字节一致，不入库）
-├── calibration_originals/spoof/     # 200 张攻击原图（与 calibration/spoof 一一对应，字节原样复制，不入库）
+├── calibration_originals/spoof/     # 581 张攻击原图（200 张校准备份 + 381 张未参与校准的推理用图，字节原样复制，不入库）
 ├── outputs/
 │   ├── onnx/                        # 两个合规 ONNX、检查 MD（检查/验证 JSON 为调试中间产物，已清理，重跑可再生成）
 │   ├── ovm/                         # minifasnet_v2se/ 原生交付件（过程 JSON 已清理，重跑可再生成）
@@ -80,6 +81,8 @@ python scripts_liveness\prepare_calibration.py
 python scripts_liveness\prepare_spoof_calibration.py
 
 # 4) 单图/多图/目录推理 + 可视化
+#    输入目录含 live/spoof 子目录时，自动在可视化目录父目录生成
+#    outputs\confusion_matrix_<目录名>.png（calibration_originals -> outputs\confusion_matrix_calibration_originals.png）
 python scripts_liveness\infer_liveness.py --image assets\docs\face.jpg `
   --output-dir outputs\vis --json outputs\infer_face.json
 
@@ -103,7 +106,8 @@ python scripts_liveness\verify_ovm_sim.py --per-class 200
 | 合规检查 | opset 9、固定 `[1,3,128,128]`→`[1,2]`、无 MatMul；算子含 `AveragePool×3`（均为 optimal 配置）、`GlobalAveragePool×2`；唯一 issue：`Conv_111`（conv6_dw）kernel `[8,8]` > 5×5 |
 | 推理示例 `assets/docs/face.jpg` | `real`，logit_diff=7.8342，p_real=0.9996；YuNet bbox 检出 1 张脸 |
 | 评估（方案 A val 各 100 张） | AUC=0.8090；默认阈值 0.0：ACER=0.2800（APCER=0.0900，BPCER=0.4700，bal_acc=0.72）；阈值扫描最优：thr=-4.1262，ACER=0.2750；折入 /255 版与官方 ONNX 指标一致 |
-| 校准集 | 400 张，live 200 / spoof 200（混合 1:1）：live 为 `uniface/calibration` 同批 200 张 1600×1300 座舱 NIR 原图（130 all91 + 70 train729）；spoof 从 `uniface/test_pic/anti-spoof` 抽取 `printouts` 67 + `cut-out-printouts` 67 + `replay` 66（seed=20261228，按 9 个视频/类分层轮询、YuNet det≥0.5，11 帧无脸跳过并补抽）。均按 facenox 口径 YuNet bbox → 1.5 倍反射裁剪 → letterbox 128 RGB；原图备份：`calibration_originals/live/` 全量 1318 张 + `calibration_originals/spoof/` 200 张（与源字节一致） |
+| 校准集 | 400 张，live 200 / spoof 200（混合 1:1）：live 为 `uniface/calibration` 同批 200 张 1600×1300 座舱 NIR 原图（130 all91 + 70 train729）；spoof 从 `uniface/test_pic/anti-spoof` 抽取 `printouts` 67 + `cut-out-printouts` 67 + `replay` 66（seed=20261228，按 9 个视频/类分层轮询、YuNet det≥0.5，11 帧无脸跳过并补抽）。均按 facenox 口径 YuNet bbox → 1.5 倍反射裁剪 → letterbox 128 RGB；原图备份：`calibration_originals/live/` 全量 1318 张 + `calibration_originals/spoof/` 200 张校准图，另补入未参与校准的 381 张攻击原图（共 581 张，与源字节一致） |
+| 原图推理评估（1899 张） | live 1318 + spoof 581（全部现有 anti-spoof 攻击帧：printouts 196 / cut-out-printouts 159 / replay 226）；默认阈值 0：混淆矩阵 `[[1088,230],[74,507]]`，Accuracy 83.99%、APCER 12.74%、BPCER 17.45%、ACER 15.09%、AUC 0.9097；其中未参与校准的 381 张 spoof 子集 APCER 15.75%（60/381），校准 200 张子集 APCER 7.00%（14/200）；30 张攻击帧 YuNet 未检出人脸，按 auto 回退整图 |
 | OVM 阶段一 | 81 层 qfnodes；SE 分支（GlobalAveragePool×2/Mul/Sigmoid/Relu）与 PRelu/BN/Gemm/3 级 AveragePool 被 NPUC 接受；输出层 80 做最小修补（导出 `cw=q,16,-1,17`、`co/cb=q,16,0,16` → `cw=q,16,3,13`、`co/cb/cbo=q,16,4,12`，±8；400 张校准图 ONNX logits absmax：live 4.0375 / spoof 7.7893，均在 ±8 内）；最终剩余 44 个窄量程中间层未 patch；`SWFB=0`（全部 HW） |
 | OVM 交付件 | `minifasnet_v2se.ovm` 1,137,928 字节，MD5 `ada6c59b7aa21deffd4dd8bf4b4ec900`；qfnodes MD5 `16388a725e9e2456de404eedfb61fd43`（2026-12-28 AveragePool 改写后重跑） |
 | 模拟器输出 | 单帧：输出 `(1,2,1,1)`，恰好 2 通道，与 ONNX logits 最大绝对差 0.0479（argmax 一致）；全部 400 张校准图（live 200 + spoof 200）：形状 `[1,2,1,1]`，最大绝对差 0.1895（p50 0.0384、p95 0.1306），argmax 一致 397/400（live 198/200、spoof 199/200；3 个翻转均为阈值附近临界样本） |
