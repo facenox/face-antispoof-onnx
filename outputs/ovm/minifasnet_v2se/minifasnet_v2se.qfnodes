@@ -1,0 +1,580 @@
+[INPUT]
+ifm: uq,8,8,0
+check: strict_error # strict_warn, na_error, na_warn
+
+[0,CONV_PRELU]
+# Next nodes: { 1 }
+cw: q,16,-6,22
+co: q,16,3,13
+cb: q,16,3,13
+cbo: q,16,3,13
+aw: q,8,1,7
+ao: q,16,3,13
+
+[1,CONV_PRELU]
+# Next nodes: { 2 }
+cw: q,16,3,13
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,4,12
+aw: q,8,2,6
+ao: q,16,4,12
+
+[2,CONV_PRELU]
+# Next nodes: { 3 }
+cw: q,16,2,14
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,4,12
+aw: q,8,-1,9
+ao: q,16,3,13
+
+[3,CONV_PRELU]
+# Next nodes: { 4 }
+cw: q,16,4,12
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,4,12
+aw: q,8,2,6
+ao: q,16,2,14
+
+[4,CONV]
+# Next nodes: { 8, 5 }
+cw: q,16,2,14
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+
+[5,CONV_PRELU]
+# Next nodes: { 6 }
+cw: q,16,-1,17
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,2,14
+aw: q,8,-1,9
+ao: q,16,1,15
+
+[6,CONV_PRELU]
+# Next nodes: { 7 }
+cw: q,16,3,13
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,0,8
+ao: q,16,2,14
+
+[7,CONV]
+# Next nodes: { 8 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[8,ADD]
+# Next nodes: { 12, 9 }
+sco: q,16,2,14
+
+[9,CONV_PRELU]
+# Next nodes: { 10 }
+cw: q,16,-1,17
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,-2,10
+ao: q,16,1,15
+
+[10,CONV_PRELU]
+# Next nodes: { 11 }
+cw: q,16,4,12
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,0,8
+ao: q,16,1,15
+
+[11,CONV]
+# Next nodes: { 12 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[12,ADD]
+# Next nodes: { 16, 13 }
+sco: q,16,2,14
+
+[13,CONV_PRELU]
+# Next nodes: { 14 }
+cw: q,16,-1,17
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,-2,10
+ao: q,16,0,16
+
+[14,CONV_PRELU]
+# Next nodes: { 15 }
+cw: q,16,4,12
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,1,15
+
+[15,CONV]
+# Next nodes: { 16 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[16,ADD]
+# Next nodes: { 27, 17 }
+sco: q,16,2,14
+
+[17,CONV_PRELU]
+# Next nodes: { 18 }
+cw: q,16,0,16
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,-2,10
+ao: q,16,1,15
+
+[18,CONV_PRELU]
+# Next nodes: { 19 }
+cw: q,16,3,13
+co: q,16,3,13
+cb: q,16,3,13
+cbo: q,16,3,13
+aw: q,8,0,8
+ao: q,16,3,13
+
+[19,CONV]
+# Next nodes: { 26, 20 }
+cw: q,16,3,13
+co: q,16,3,13
+cb: q,16,3,13
+cbo: q,16,3,13
+
+[20,AVGPOOL]
+# Next nodes: { 21 }
+aps: q,16,-2,18
+apo: q,16,3,13
+
+[21,AVGPOOL]
+# Next nodes: { 22 }
+aps: q,16,-2,18
+apo: q,16,3,13
+
+[22,AVGPOOL]
+# Next nodes: { 23 }
+aps: q,16,0,16
+apo: q,16,3,13
+
+[23,CONV_RELU]
+# Next nodes: { 24 }
+cw: q,16,6,10
+co: q,16,5,11
+cb: q,16,5,11
+cbo: q,16,4,12
+ao: q,16,4,12
+
+[24,CONV]
+# Next nodes: { 25 }
+cw: q,16,2,14
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,3,13
+
+[25,SIGMOID]
+# Next nodes: { 26 }
+ao: q,16,1,15
+
+[26,MUL]
+# Next nodes: { 27 }
+mo: q,16,2,14
+
+[27,ADD]
+# Next nodes: { 28 }
+sco: q,16,2,14
+
+[28,CONV_PRELU]
+# Next nodes: { 29 }
+cw: q,16,1,15
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,0,8
+ao: q,16,2,14
+
+[29,CONV_PRELU]
+# Next nodes: { 30 }
+cw: q,16,3,13
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,0,8
+ao: q,16,2,14
+
+[30,CONV]
+# Next nodes: { 34, 31 }
+cw: q,16,1,15
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[31,CONV_PRELU]
+# Next nodes: { 32 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,1,15
+
+[32,CONV_PRELU]
+# Next nodes: { 33 }
+cw: q,16,3,13
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,0,8
+ao: q,16,1,15
+
+[33,CONV]
+# Next nodes: { 34 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[34,ADD]
+# Next nodes: { 38, 35 }
+sco: q,16,1,15
+
+[35,CONV_PRELU]
+# Next nodes: { 36 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,1,15
+
+[36,CONV_PRELU]
+# Next nodes: { 37 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,0,8
+ao: q,16,1,15
+
+[37,CONV]
+# Next nodes: { 38 }
+cw: q,16,1,15
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[38,ADD]
+# Next nodes: { 42, 39 }
+sco: q,16,1,15
+
+[39,CONV_PRELU]
+# Next nodes: { 40 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,0,16
+aw: q,8,-2,10
+ao: q,16,0,16
+
+[40,CONV_PRELU]
+# Next nodes: { 41 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,0,16
+
+[41,CONV]
+# Next nodes: { 42 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,0,16
+
+[42,ADD]
+# Next nodes: { 46, 43 }
+sco: q,16,1,15
+
+[43,CONV_PRELU]
+# Next nodes: { 44 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,1,15
+
+[44,CONV_PRELU]
+# Next nodes: { 45 }
+cw: q,16,2,14
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,-1,9
+ao: q,16,2,14
+
+[45,CONV]
+# Next nodes: { 46 }
+cw: q,16,1,15
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+
+[46,ADD]
+# Next nodes: { 50, 47 }
+sco: q,16,2,14
+
+[47,CONV_PRELU]
+# Next nodes: { 48 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,0,16
+aw: q,8,-3,11
+ao: q,16,0,16
+
+[48,CONV_PRELU]
+# Next nodes: { 49 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,-2,10
+ao: q,16,1,15
+
+[49,CONV]
+# Next nodes: { 50 }
+cw: q,16,1,15
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[50,ADD]
+# Next nodes: { 59, 51 }
+sco: q,16,2,14
+
+[51,CONV_PRELU]
+# Next nodes: { 52 }
+cw: q,16,-1,17
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,2,14
+aw: q,8,-2,10
+ao: q,16,0,16
+
+[52,CONV_PRELU]
+# Next nodes: { 53 }
+cw: q,16,2,14
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,-2,10
+ao: q,16,2,14
+
+[53,CONV]
+# Next nodes: { 58, 54 }
+cw: q,16,2,14
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+
+[54,GLOBAL_AVGPOOL]
+# Next nodes: { 55 }
+aps: q,16,-6,22
+apo: q,16,2,14
+
+[55,CONV_RELU]
+# Next nodes: { 56 }
+cw: q,16,6,10
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,3,13
+ao: q,16,3,13
+
+[56,CONV]
+# Next nodes: { 57 }
+cw: q,16,2,14
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,4,12
+
+[57,SIGMOID]
+# Next nodes: { 58 }
+ao: q,16,1,15
+
+[58,MUL]
+# Next nodes: { 59 }
+mo: q,16,2,14
+
+[59,ADD]
+# Next nodes: { 60 }
+sco: q,16,2,14
+
+[60,CONV_PRELU]
+# Next nodes: { 61 }
+cw: q,16,0,16
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,1,15
+
+[61,CONV_PRELU]
+# Next nodes: { 62 }
+cw: q,16,3,13
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,-1,9
+ao: q,16,2,14
+
+[62,CONV]
+# Next nodes: { 66, 63 }
+cw: q,16,1,15
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[63,CONV_PRELU]
+# Next nodes: { 64 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,1,15
+aw: q,8,0,8
+ao: q,16,0,16
+
+[64,CONV_PRELU]
+# Next nodes: { 65 }
+cw: q,16,2,14
+co: q,16,2,14
+cb: q,16,2,14
+cbo: q,16,2,14
+aw: q,8,0,8
+ao: q,16,1,15
+
+[65,CONV]
+# Next nodes: { 66 }
+cw: q,16,1,15
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,0,16
+
+[66,ADD]
+# Next nodes: { 75, 67 }
+sco: q,16,1,15
+
+[67,CONV_PRELU]
+# Next nodes: { 68 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,0,16
+
+[68,CONV_PRELU]
+# Next nodes: { 69 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+aw: q,8,0,8
+ao: q,16,1,15
+
+[69,CONV]
+# Next nodes: { 74, 70 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,1,15
+
+[70,GLOBAL_AVGPOOL]
+# Next nodes: { 71 }
+aps: q,16,-4,20
+apo: q,16,1,15
+
+[71,CONV_RELU]
+# Next nodes: { 72 }
+cw: q,16,7,9
+co: q,16,3,13
+cb: q,16,3,13
+cbo: q,16,3,13
+ao: q,16,3,13
+
+[72,CONV]
+# Next nodes: { 73 }
+cw: q,16,2,14
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,3,13
+
+[73,SIGMOID]
+# Next nodes: { 74 }
+ao: q,16,1,15
+
+[74,MUL]
+# Next nodes: { 75 }
+mo: q,16,1,15
+
+[75,ADD]
+# Next nodes: { 76 }
+sco: q,16,1,15
+
+[76,CONV_PRELU]
+# Next nodes: { 77 }
+cw: q,16,-1,17
+co: q,16,0,16
+cb: q,16,0,16
+cbo: q,16,1,15
+aw: q,8,-1,9
+ao: q,16,0,16
+
+[77,CONV]
+# Next nodes: { 78 }
+cw: q,16,2,14
+co: q,16,1,15
+cb: q,16,1,15
+cbo: q,16,0,16
+
+[78,FLATTEN]
+# Next nodes: { 79 }
+fltno: q,16,0,16
+
+[79,FULLYCONNECTED_BATCHNORM]
+# Next nodes: { 80 }
+cw: q,16,-3,19
+co: q,16,-3,19
+bnm: q,16,-3,19
+bnmo: q,16,-3,19
+bnv: q,16,7,9
+bnvo: q,16,3,13
+bns: q,16,0,16
+bnso: q,16,1,15
+bnb: q,16,1,15
+bno: q,16,1,15
+multiplier: 13
+
+[80,FULLYCONNECTED]
+# Output node:MatMul_115, index: 0
+cw: q,16,3,13
+co: q,16,4,12
+cb: q,16,4,12
+cbo: q,16,4,12
+

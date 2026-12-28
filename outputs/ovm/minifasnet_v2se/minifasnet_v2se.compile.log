@@ -1,0 +1,87 @@
+2026-12-28 13:55:51,254 INFO Calibration images: 400 (from E:\ov4600_models\liveness_detection\facenox\calibration) classes={'live': 200, 'spoof': 200}
+2026-12-28 13:55:52,660 INFO Target architecture: xNPU
+2026-12-28 13:55:52,661 INFO Importing ONNX: E:\ov4600_models\liveness_detection\facenox\outputs\onnx\MiniFASNetV2SE_opset9_gemm_255fold.onnx
+2026-12-28 13:55:53,145 INFO Optimizing graph
+2026-12-28 13:55:53,382 INFO frontend.from_onnx + graphopt OK
+2026-12-28 13:55:53,382 INFO Calibrating with 400 images from E:\ov4600_models\liveness_detection\facenox\calibration
+2026-12-28 13:55:53,382 INFO get_ovm_hdl: input_shape={'data': (1, 3, 128, 128)} qfops=initial_q8_weights.qfops qfnodes=input_uq8.qfnodes
+2026-12-28 13:56:24,517 INFO Wrote calibrated qfnodes: E:\ov4600_models\liveness_detection\facenox\outputs\ovm\minifasnet_v2se\minifasnet_v2se.qfnodes
+2026-12-28 13:56:24,518 INFO qfnodes layers=81 ops={'ADD': 12, 'AVGPOOL': 3, 'CONV': 19, 'CONV_PRELU': 33, 'CONV_RELU': 3, 'FLATTEN': 1, 'FULLYCONNECTED': 1, 'FULLYCONNECTED_BATCHNORM': 1, 'GLOBAL_AVGPOOL': 2, 'MUL': 3, 'SIGMOID': 3}
+2026-12-28 13:56:24,518 INFO narrow co/cb layers (n>=14): 45
+2026-12-28 13:56:24,518 WARNING   narrow layer [4,CONV] cw=q,16,2,14 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,519 WARNING   narrow layer [5,CONV_PRELU] cw=q,16,-1,17 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [6,CONV_PRELU] cw=q,16,3,13 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,519 WARNING   narrow layer [7,CONV] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [9,CONV_PRELU] cw=q,16,-1,17 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [10,CONV_PRELU] cw=q,16,4,12 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,519 WARNING   narrow layer [11,CONV] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [13,CONV_PRELU] cw=q,16,-1,17 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [14,CONV_PRELU] cw=q,16,4,12 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [15,CONV] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [17,CONV_PRELU] cw=q,16,0,16 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [28,CONV_PRELU] cw=q,16,1,15 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,519 WARNING   narrow layer [29,CONV_PRELU] cw=q,16,3,13 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,519 WARNING   narrow layer [30,CONV] cw=q,16,1,15 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,519 WARNING   narrow layer [31,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,519 WARNING   narrow layer [32,CONV_PRELU] cw=q,16,3,13 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,520 WARNING   narrow layer [33,CONV] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [35,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,520 WARNING   narrow layer [36,CONV_PRELU] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [37,CONV] cw=q,16,1,15 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [39,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,520 WARNING   narrow layer [40,CONV_PRELU] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [41,CONV] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [43,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,520 WARNING   narrow layer [44,CONV_PRELU] cw=q,16,2,14 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,520 WARNING   narrow layer [45,CONV] cw=q,16,1,15 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,520 WARNING   narrow layer [47,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,520 WARNING   narrow layer [48,CONV_PRELU] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [49,CONV] cw=q,16,1,15 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [51,CONV_PRELU] cw=q,16,-1,17 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,520 WARNING   narrow layer [52,CONV_PRELU] cw=q,16,2,14 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,520 WARNING   narrow layer [53,CONV] cw=q,16,2,14 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,521 WARNING   narrow layer [60,CONV_PRELU] cw=q,16,0,16 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,521 WARNING   narrow layer [61,CONV_PRELU] cw=q,16,3,13 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,521 WARNING   narrow layer [62,CONV] cw=q,16,1,15 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,521 WARNING   narrow layer [63,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,521 WARNING   narrow layer [64,CONV_PRELU] cw=q,16,2,14 co=q,16,2,14 cb=q,16,2,14
+2026-12-28 13:56:24,521 WARNING   narrow layer [65,CONV] cw=q,16,1,15 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,521 WARNING   narrow layer [67,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,521 WARNING   narrow layer [68,CONV_PRELU] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,521 WARNING   narrow layer [69,CONV] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,521 WARNING   narrow layer [76,CONV_PRELU] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,521 WARNING   narrow layer [77,CONV] cw=q,16,2,14 co=q,16,1,15 cb=q,16,1,15
+2026-12-28 13:56:24,521 WARNING   narrow layer [79,FULLYCONNECTED_BATCHNORM] cw=q,16,-3,19 co=q,16,-3,19 cb=None
+2026-12-28 13:56:24,521 WARNING   narrow layer [80,FULLYCONNECTED] cw=q,16,-1,17 co=q,16,0,16 cb=q,16,0,16
+2026-12-28 13:56:24,522 INFO Applied 1 in-place minimal patch(es) -> E:\ov4600_models\liveness_detection\facenox\outputs\ovm\minifasnet_v2se\minifasnet_v2se.qfnodes
+2026-12-28 13:56:24,522 INFO   layer [80,FULLYCONNECTED]: cw q,16,-1,17 -> q,16,3,13; co q,16,0,16 -> q,16,4,12; changed=['cw', 'co', 'cb', 'cbo']
+2026-12-28 13:56:24,524 INFO qfnodes summary -> E:\ov4600_models\liveness_detection\facenox\outputs\ovm\ovm_stage1_qfnodes.json
+2026-12-28 13:56:24,524 INFO Generating OVM using qfnodes: E:\ov4600_models\liveness_detection\facenox\outputs\ovm\minifasnet_v2se\minifasnet_v2se.qfnodes
+2026-12-28 13:56:24,524 INFO get_ovm_hdl: input_shape={'data': (1, 3, 128, 128)} qfops=initial_q8_weights.qfops qfnodes=minifasnet_v2se.qfnodes
+2026-12-28 13:56:35,066 INFO Patch preserved after 2nd resolve_q: 4 attrs verified
+2026-12-28 13:56:35,068 INFO Final qfnodes saved: E:\ov4600_models\liveness_detection\facenox\outputs\ovm\minifasnet_v2se\minifasnet_v2se.qfnodes
+2026-12-28 13:56:42,027 INFO Wrote OVM: E:\ov4600_models\liveness_detection\facenox\outputs\ovm\minifasnet_v2se\minifasnet_v2se.ovm (1137928 bytes)
+2026-12-28 13:56:42,100 INFO sim image=face.jpg bbox=[293.97, 72.33, 452.03, 275.1] det_score=0.8711
+2026-12-28 13:56:42,240 INFO Simulator output count: 1
+2026-12-28 13:56:42,240 INFO Simulator output 0 shape: (1, 2, 1, 1)
+2026-12-28 13:56:42,263 INFO OVM postprocess: {"logits": [3.869384765625, -3.869384765625], "probs": [0.9995645880699158, 0.0004354175762273371], "logit_diff": 7.73876953125, "class_id": 0, "class_name": "real", "p_real": 0.9995645880699158, "p_attack": 0.0004354175762273371, "is_real": true}
+2026-12-28 13:56:42,263 INFO ONNX postprocess: {"logits": [3.9169318675994873, -3.917297124862671], "probs": [0.9996042251586914, 0.0003957907611038536], "logit_diff": 7.834228992462158, "class_id": 0, "class_name": "real", "p_real": 0.9996042251586914, "p_attack": 0.0003957907611038536, "is_real": true}
+2026-12-28 13:56:42,264 INFO OVM vs ONNX first-2 logits max abs diff: 0.047912 (argmax 0 vs 0)
+2026-12-28 13:56:42,264 INFO sim comparison -> E:\ov4600_models\liveness_detection\facenox\outputs\ovm\ovm_stage1_sim.json
+2026-12-28 13:56:42,372 INFO ================ PPA information ================
+2026-12-28 13:56:42,372 INFO NPU processing time = 0.006401 s per inference
+2026-12-28 13:56:42,372 INFO SW overheads        = 0.004100 s per inference
+2026-12-28 13:56:42,372 INFO Total time          = 0.010501 s per inference
+2026-12-28 13:56:42,373 INFO Frame rate          = 95.232 FPS
+2026-12-28 13:56:42,373 INFO NPU total OP        = 0.372 GOPs per inference
+2026-12-28 13:56:42,373 INFO NPU DDR bandwidth   = 7.639 MB per inference
+2026-12-28 13:56:42,373 INFO NPU average power   = 2.836 mW at 1 FPS (indicative only)
+2026-12-28 13:56:42,373 INFO Nodes in graph      = 81
+2026-12-28 13:56:42,373 INFO Pre-process node    = N
+2026-12-28 13:56:42,373 INFO Post-process node   = Y
+2026-12-28 13:56:42,373 INFO HW nodes            = 82
+2026-12-28 13:56:42,373 INFO SW+HW nodes         = 0
+2026-12-28 13:56:42,373 INFO SIMD nodes          = 0
+2026-12-28 13:56:42,374 INFO SWFB nodes          = 0
+2026-12-28 13:56:42,376 INFO Wrote C simulator template: E:\ov4600_models\liveness_detection\facenox\outputs\ovm\minifasnet_v2se\minifasnet_v2se.c
+2026-12-28 13:56:42,376 INFO Stage1 pipeline finished: stages=['calibrate', 'generate', 'simulate', 'ppa', 'cgen']
